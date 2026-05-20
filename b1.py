@@ -1,20 +1,19 @@
-# Nếu điều kiện if đúng -> chạy khối lệnh đó, bỏ qua toàn bộ elif và else phía dưới
-# Nếu if sai -> kiểm tra elif tiếp theo
-# Tiếp tục cho đến khi gặp điều kiện đúng đầu tiên
+# Biến total_budget đang bị đặt bên trong for nên mỗi lần lặp tổng tiền bị reset về 0
 
-# Nguyên nhân lỗi : heart_rate > 100 đặt phía trên heart_rate > 120
+print(" --- PHẦN MỀM TÍNH TỔNG QUỸ LƯƠNG -- ")
 
-print("-- EMERGENCY TRIAGE SYSTEM --")
-heart_rate = int(input("Enter patient's heart rate (bpm): "))
+# Khởi tạo chiếc hộp dựng tổng tiền
+total_budget = 0
 
-# Hệ thống phân loại ưu tiên
-if heart_rate > 120:
-    print("Priority: RED - Critical condition! Immediate action required.")
-elif heart_rate > 100:
-    print("Priority: YELLOW - Abnormal. Monitor closely.")
-elif heart_rate < 60:
-    print("Priority: BLUE - Bradycardia. Require ultrasound.")
-else:
-    print("Priority: GREEN - Stable. Please wait in the lobby.")
-    
-print("Triage process completed.")
+# Vòng Lặp chạy 3 Lần để nhập Lương cho 3 nhân viên
+for employee_number in range(1, 4):
+
+    print("Đang xu ly nhan vien so", employee_number)
+    # Nhập mức Lương
+    salary = int(input (" Nhập mức lương (VNĐ): "))
+
+    # Thực hiện thao tác cộng don tiền vào chiếc hộp
+    total_budget = total_budget + salary
+
+# Sau khi nhập xong cả 3 người, in tổng tiền ra màn hình
+print (" KET QUA: TONG NGAN SACH CAN CHUAN BI LA:", total_budget, "VND")
